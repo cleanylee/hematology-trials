@@ -4,33 +4,34 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* hematology.tw shared palette (same values on nhi / review / trials) */
+    --background: 240 14.3% 97.3%;
+    --foreground: 234 15.2% 12.9%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 234 15.2% 12.9%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 234 15.2% 12.9%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 225.3 47.8% 35.3%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 226.2 44.8% 94.3%;
+    --secondary-foreground: 225.3 47.8% 35.3%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 226.2 44.8% 94.3%;
+    --muted-foreground: 231.4 10.1% 40.6%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 226.2 44.8% 94.3%;
+    --accent-foreground: 225.3 47.8% 35.3%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 226.7 17.6% 90%;
+    --input: 226.7 17.6% 90%;
+    --ring: 225.3 47.8% 35.3%;
 
     --radius: 0.5rem;
   }
@@ -72,5 +73,9 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: Inter, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   }
 }
+
+.hema-strip-link:hover { color: #fff !important; }
+.hema-footer-link:hover { color: hsl(var(--primary)) !important; }

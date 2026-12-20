@@ -1,11 +1,9 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { AudienceGate } from "@/components/AudienceGate";
+import { HemaFooter, HemaStrip } from "@/components/Hema";
 import "./globals.css";
-
-const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://trials.hematology.tw"),
@@ -56,32 +54,22 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="zh-Hant">
-            <body className={inter.className}>
+            <head>
+                <link rel="preconnect" href="https://fonts.googleapis.com" />
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+                {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+                <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+            </head>
+            <body>
                 <AudienceGate />
                 <div className="flex min-h-screen flex-col">
+                    <HemaStrip current="trials" maxWidth={1280} />
                     <div className="flex-1">{children}</div>
-                    <div className="border-t bg-muted/30">
-                        <div className="container max-w-7xl mx-auto py-4 text-xs text-muted-foreground text-center">
-                            臨床試驗資訊以最新版本計畫書為準 Clinical trial information is subject to the latest version of the Protocol.
-                        </div>
-                    </div>
-                    <footer className="border-t">
-                        <div className="container max-w-7xl mx-auto py-6 text-xs text-muted-foreground space-y-3">
-                            <div className="space-y-0.5">
-                                <p className="font-semibold text-foreground">國立成功大學醫學院附設醫院 內科部血液科</p>
-                                <p>Division of Hematology, Department of Internal Medicine, National Cheng Kung University Hospital</p>
-                            </div>
-                            <div className="space-y-0.5">
-                                <p>70403 台南市北區勝利路 138 號</p>
-                                <p>No. 138, Sheng Li Rd., 70403 North District, Tainan City, Taiwan</p>
-                            </div>
-                            <div className="space-y-0.5">
-                                <p>06-235-3535 分機 4620</p>
-                                <p>+886-6-2353535 EXT 4620</p>
-                            </div>
-                            <p className="pt-2">系統維護 李欣學醫師</p>
-                        </div>
-                    </footer>
+                    <HemaFooter maxWidth={1280}>
+                        <p>臨床試驗資訊以最新版本計畫書為準 Clinical trial information is subject to the latest version of the Protocol.</p>
+                        <p>國立成功大學醫學院附設醫院 內科部血液科 Division of Hematology, Department of Internal Medicine, National Cheng Kung University Hospital</p>
+                        <p>70403 台南市北區勝利路 138 號 No. 138, Sheng Li Rd., 70403 North District, Tainan City, Taiwan｜06-235-3535 分機 4620 / +886-6-2353535 EXT 4620</p>
+                    </HemaFooter>
                 </div>
                 <GoogleAnalytics gaId="G-6TY069VNRL" />
             </body>

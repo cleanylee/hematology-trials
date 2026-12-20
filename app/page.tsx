@@ -1,7 +1,7 @@
 import { getTrials } from '@/lib/actions'
 import { TrialsDashboardClient } from '@/components/TrialsDashboardClient'
+import { HemaLogo } from '@/components/Hema'
 import { AudienceSwitch } from '@/components/AudienceSwitch'
-import { Microscope } from 'lucide-react'
 
 export const dynamic = 'force-dynamic'
 
@@ -51,9 +51,7 @@ export default async function Home() {
             <div className="border-b bg-card">
                 <div className="container py-4 md:py-6 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-4 md:justify-between">
                     <div className="flex items-center gap-3">
-                        <div className="p-2 bg-primary/10 rounded-lg">
-                            <Microscope className="h-8 w-8 text-primary" />
-                        </div>
+                        <HemaLogo size={44} />
                         <div className="flex flex-col">
                             <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
                                 成大醫院血液科臨床試驗

@@ -1,9 +1,10 @@
 import { getTrials } from "@/lib/actions";
 import { PatientTrialsClient } from "@/components/PatientTrialsClient";
+import { HemaLogo } from '@/components/Hema'
 import { AudienceSwitch } from "@/components/AudienceSwitch";
 import { Card, CardContent } from "@/components/ui/card";
 import { DISEASE_LANDINGS } from "@/lib/diseases";
-import { HeartPulse, Phone, ArrowRight, BookOpen } from "lucide-react";
+import { Phone, ArrowRight, BookOpen } from "lucide-react";
 import Link from "next/link";
 import { Metadata } from "next";
 
@@ -41,9 +42,7 @@ export default async function PatientsPage() {
                 <div className="container py-6 md:py-8 max-w-7xl mx-auto">
                     <div className="flex items-start justify-between gap-3 mb-3">
                         <div className="flex items-center gap-3">
-                            <div className="p-2 bg-primary/10 rounded-lg">
-                                <HeartPulse className="h-7 w-7 text-primary" />
-                            </div>
+                            <HemaLogo size={44} />
                             <div>
                                 <h1 className="text-2xl md:text-3xl font-bold tracking-tight">
                                     成大醫院血液科臨床試驗
